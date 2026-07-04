@@ -4,6 +4,24 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Temporary Secure Chat</title>
+    <script>
+      // Intercept and silence third-party browser extension warning spam
+      (function() {
+        const originalWarn = console.warn;
+        console.warn = function(...args) {
+          const msg = args.join(' ');
+          if (
+            msg.includes('chrome.runtime') ||
+            msg.includes('injected content script') ||
+            msg.includes('isDevEnv') ||
+            msg.includes('isBetaEnv')
+          ) {
+            return; // Suppress noise from browser extension injected scripts
+          }
+          originalWarn.apply(console, args);
+        };
+      })();
+    </script>
   </head>
   <body>
     <div id="root"></div>

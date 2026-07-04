@@ -2,15 +2,11 @@ import express from 'express';
 import http from 'http';
 import path from 'path';
 import fs from 'fs';
-import { fileURLToPath } from 'url';
 import { WebSocket, WebSocketServer } from 'ws';
 import bcrypt from 'bcryptjs';
 import multer from 'multer';
 import crypto from 'crypto';
 import { createServer as createViteServer } from 'vite';
-
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = path.dirname(__filename);
 
 // Ensure folders exist
 const DATA_DIR = path.join(process.cwd(), 'data');
