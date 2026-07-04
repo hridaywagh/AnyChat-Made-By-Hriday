@@ -1,0 +1,6 @@
+{
+  "name": "Temporary Anonymous Chat",
+  "description": "A privacy-first temporary anonymous chat application with automated data destruction, E2EE, and a built-in wallet.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
