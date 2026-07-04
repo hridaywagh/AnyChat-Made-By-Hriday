@@ -51,7 +51,19 @@ export default function Auth({ onAuthSuccess }: AuthProps) {
         body: JSON.stringify({ username, password }),
       });
 
-      const data = await response.json();
+      const contentType = response.headers.get('content-type');
+      let data: any = {};
+
+      if (contentType && contentType.includes('application/json')) {
+        data = await response.json();
+      } else {
+        const text = await response.text();
+        // If it looks like HTML (staring with <), it's likely a generic proxy or server error page
+        if (text.trim().startsWith('<') || text.includes('<!DOCTYPE') || text.includes('The page cannot be found')) {
+          throw new Error('The gateway or server is currently initializing or unreachable. Please try again in a moment.');
+        }
+        throw new Error(text || `Server responded with status ${response.status}`);
+      }
 
       if (!response.ok) {
         throw new Error(data.error || 'Something went wrong.');
